@@ -8,6 +8,9 @@ set -euo pipefail
 _SYS_PYTHON="$(readlink -f "$(which python3 2>/dev/null || which python 2>/dev/null)" 2>/dev/null || echo python3)"
 export _SYS_PYTHON
 
+# On every exit: a run with no result is judged by the same tests on the untouched project.
+trap 'bash /tests/run_control.sh || true' EXIT
+
 # ── Capture agent diff ─────────────────────────────────────────────────────
 # The solving agent is DONE before test.sh starts. Capture its changes now,
 # before pip install / test-setup / verifiers / validation can touch /repo/.

@@ -17,7 +17,7 @@ from pathlib import Path
 
 TESTS_DIR = Path("/tests")
 VERIFY_DIR = TESTS_DIR / "verify"
-LOGS_DIR = Path("/logs/verifier")
+LOGS_DIR = Path(os.environ.get("SSB_LOGS_DIR", "/logs/verifier"))
 REPO_DIR = Path(f"/repo/{os.environ.get('REPO_NAME', '')}")
 
 # Add /tests to sys.path so ssb_lib (which holds runners/) is importable

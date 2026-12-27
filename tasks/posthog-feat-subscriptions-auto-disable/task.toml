@@ -14,7 +14,7 @@ storage = "20G"
 network_mode = "public"
 
 [verifier]
-timeout_sec = 4800.0
+timeout_sec = 5700.0
 network_mode = "public"
 
 [verifier.env]
